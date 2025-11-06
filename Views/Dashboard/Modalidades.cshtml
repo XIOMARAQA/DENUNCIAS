@@ -1,0 +1,52 @@
+@{
+    var labels = ViewBag.Modalidades as List<string>;
+    var values = ViewBag.Cantidades as List<int>;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bgc-blue-500 text-white">
+                <h4 class="card-title">Denuncias por modalidad (últimos 12 meses)</h4>
+            </div>
+            <div class="card-body">
+                <canvas id="chartModalidad"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('chartModalidad');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labels)),
+        datasets: [{
+            label: 'Cantidad de denuncias',
+            data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(values)),
+            backgroundColor: '#007bff'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: {
+                display: true,
+                text: 'Modalidades delictivas más frecuentes'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: { display: true, text: 'Cantidad' }
+            },
+            x: {
+                title: { display: true, text: 'Modalidad' }
+            }
+        }
+    }
+});
+</script>
