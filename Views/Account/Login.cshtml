@@ -1,0 +1,36 @@
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewData["Title"] = "Acceso al Sistema SIDPOL";
+}
+
+<div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 100%;">
+    <img src="https://thumbs.dreamstime.com/z/dise%C3%B1o-del-logo-de-esport-mascot-la-polic%C3%ADa-ilustraci%C3%B3n-logotipo-mascota-179824080.jpg" alt="Usuario" width="80" class="mb-3" />
+    <h5 class="fw-bold text-primary mb-4">Ingreso al Sistema SIDPOL</h5>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger text-center w-100" role="alert">
+            @ViewBag.Error
+        </div>
+    }
+
+    <form asp-action="Login" method="post" class="w-100">
+        <div class="mb-3">
+            <label for="usuario" class="form-label fw-semibold">Usuario</label>
+            <input type="text" name="usuario" id="usuario" class="form-control rounded-pill px-3 shadow-sm" required autofocus />
+        </div>
+
+        <div class="mb-4">
+            <label for="clave" class="form-label fw-semibold">Contraseña</label>
+            <input type="password" name="clave" id="clave" class="form-control rounded-pill px-3 shadow-sm" required />
+        </div>
+
+        <button type="submit" class="btn btn-login w-100 text-white fw-bold rounded-pill shadow">
+            LOGIN
+        </button>
+    </form>
+
+    <div class="text-center mt-4 small text-muted">
+        © SIDPOL - Sistema de Denuncias Policiales
+    </div>
+</div>

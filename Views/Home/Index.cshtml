@@ -1,8 +1,75 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio - SIDPOL";
+    var total = ViewBag.TotalDenuncias ?? 0;
+    var anio = ViewBag.TotalUltimoAnio ?? 0;
+    var mes = ViewBag.TotalUltimoMes ?? 0;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@if (ViewBag.Usuario != null)
+{
+    <div class="alert alert-info text-end shadow-sm p-2 mb-3 rounded">
+        👋 Bienvenido, <strong>@ViewBag.Usuario</strong>
+    </div>
+}
+
+<div class="page-header mb-4">
+    <h3 class="page-title text-center">
+        <span class="page-title-icon bg-gradient-primary text-white me-2">
+            <i class="mdi mdi-shield-account"></i>
+        </span>
+        Bienvenido al Sistema de Denuncias Policiales (SIDPOL)
+    </h3>
+</div>
+
+<!-- Tarjetas KPI -->
+<div class="row mb-4">
+    <div class="col-md-4 stretch-card">
+        <div class="card bg-gradient-danger text-white shadow-sm">
+            <div class="card-body">
+                <h5 class="mb-2">Total Denuncias</h5>
+                <h3>@total.ToString("N0")</h3>
+                <p class="mb-0 small">Acumulado histórico</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 stretch-card">
+        <div class="card bg-gradient-info text-white shadow-sm">
+            <div class="card-body">
+                <h5 class="mb-2">Este Año (@DateTime.Now.Year)</h5>
+                <h3>@anio.ToString("N0")</h3>
+                <p class="mb-0 small">Denuncias registradas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 stretch-card">
+        <div class="card bg-gradient-success text-white shadow-sm">
+            <div class="card-body">
+                <h5 class="mb-2">Este Mes (@DateTime.Now.ToString("MMMM"))</h5>
+                <h3>@mes.ToString("N0")</h3>
+                <p class="mb-0 small">Denuncias recientes</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Imagen temática -->
+<div class="text-center mb-4">
+    <img src="~/images/dashboard/denuncias-banner.png"
+         alt="Denuncias Policiales"
+         class="img-fluid rounded shadow-sm"
+         style="max-height: 280px;" />
+</div>
+
+<!-- Descripción institucional -->
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title text-primary">¿Qué es SIDPOL?</h5>
+        <p class="card-text text-muted">
+            La Base de Datos de Denuncias Policiales (SIDPOL) recopila información detallada sobre las denuncias registradas en el Sistema Nacional de Denuncias Policiales, desglosadas por año, mes, jurisdicción policial y tipo de incidente, incluyendo delitos penales, infracciones administrativas y casos de violencia contra las mujeres y sus familiares.
+            <br /><br />
+            Esta base de datos es valiosa porque ofrece una visión general completa y detallada de la delincuencia, lo que permite analizar tendencias, implementar medidas preventivas específicas y mejorar la toma de decisiones en materia de seguridad pública y política criminal.
+            <br /><br />
+            Asimismo, constituye un recurso fundamental para los organismos gubernamentales, las organizaciones asociadas y la sociedad civil en sus esfuerzos por reducir la violencia y la delincuencia en el país.
+        </p>
+    </div>
 </div>
